@@ -46,7 +46,7 @@ python3 -m venv .venv
 
 ## 32 位题目说明
 
-当前宿主机未检测到 `/lib32` 或 `/usr/lib32`，且有 Docker。后续题目如果是 32 位 ELF，优先使用与题目 glibc 匹配的 Ubuntu 容器运行和调试，不把宿主机的 64 位库或 glibc 强行混入题目环境。实际使用的镜像和命令需在对应题目的 README 中记录。
+当前宿主机未检测到 `/lib32` 或 `/usr/lib32`，且有 Docker。宿主机 GCC 4.8.5 缺少 32 位 crt 和 libc，无法本地编译 `-m32` 目标。本机现有 Ubuntu 镜像没有 GCC，且该镜像的 apt 源签名异常，暂不能作为编译环境。后续题目如果是 32 位 ELF，优先使用与题目 glibc 匹配且已安装 `gcc-multilib` 的 Ubuntu 容器运行和调试，不把宿主机的 64 位库或 glibc 强行混入题目环境。实际使用的镜像和命令需在对应题目的 README 中记录。
 
 ## 验收结果
 
