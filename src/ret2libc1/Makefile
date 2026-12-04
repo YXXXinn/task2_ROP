@@ -1,8 +1,10 @@
 CC ?= gcc
-CFLAGS := -m32 -O0 -fno-stack-protector -fno-pie -no-pie
+CFLAGS := -O0 -fno-stack-protector -fno-pie
 
 all: target
-target: target.c
-	$(CC) $(CFLAGS) -o $@ $<
+
+target: target.c gadgets.c
+	$(CC) $(CFLAGS) -o $@ target.c gadgets.c
+
 clean:
 	rm -f target

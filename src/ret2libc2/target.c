@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+char writable[0x20];
+
 void secure(void) {
     system("echo not-shell");
 }

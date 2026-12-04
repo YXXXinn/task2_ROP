@@ -1,5 +1,7 @@
 #include <stdio.h>
 
+char binsh[] = "/bin/sh";
+
 void secure(void) {
     system("echo not-shell");
 }

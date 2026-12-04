@@ -315,3 +315,9 @@ padding + p32(system_plt_or_libc_system) + p32(deadbeef) + p32(binsh_addr)
 6. 编写报告、录制视频。
 7. 全量复现、检查仓库、推送 GitHub。
 8. 生成最终 ZIP 并提交课程网站。
+## 12. 执行结果更新（2026-12-04）
+
+- **架构决策**：原计划依赖 32 位环境（`-m32`、`int 0x80`、栈传参）。实际执行时宿主机（CentOS 7）无 32 位 crt/libc，现有容器无法可靠提供 multilib 编译环境，经确认后改为**全部题目在宿主机原生 x86-64 下编译与复现**，保护配置保持 非 PIE + NX + 无 canary 不变。每题适配点见对应 VERIFICATION.md。
+- **状态**：7 道题（6 课堂题 + CTF-wiki write4）全部完成并验证取得 shell（`uid=636598(yuxin21)`），GDB 逐题确认控制流。
+- **工具链差异**：见 `docs/environment.md`「题目架构决策」与「pwntools 注意事项」小节（pwntools 4.12.0 `ELF.plt` 在 unicorn 上失效，改用 objdump/ROPgadget 解析；gadget 由每题 `gadgets.c` 内嵌提供）。
+- **待办**：报告（≥4 页）、演示视频、最终 ZIP、课程网站提交（2026-12-10 23:55 前）。

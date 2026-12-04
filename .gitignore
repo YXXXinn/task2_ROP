@@ -4,5 +4,5 @@ __pycache__/
 *.log
 core
 core.*
+target
 target64
-src/ret2shellcode/target64

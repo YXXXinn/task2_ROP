@@ -1,5 +1,5 @@
 CC ?= gcc
-CFLAGS := -m32 -O0 -fno-stack-protector -fno-pie -no-pie -z execstack
+CFLAGS := -O0 -fno-stack-protector -fno-pie
 
 all: target
 
